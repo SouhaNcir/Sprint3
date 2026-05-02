@@ -1,0 +1,70 @@
+<div class="container">
+    <div>
+        <h2>Ajouter une voiture:</h2>
+    </div>
+    <form>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Model</label>
+            <input type="text" [(ngModel)]="newVoiture.modele" name="model" class="form-control" required>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+  <label>Date de Fabrication</label>
+  <input 
+    type="date"
+    class="form-control"
+    name="dateFabrication"
+    [ngModel]="newVoiture.dateFabrication ? (newVoiture.dateFabrication | date:'yyyy-MM-dd') : ''"
+    (ngModelChange)="newVoiture.dateFabrication = $event">
+</div>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Couleur</label>
+            <input type="text" [(ngModel)]="newVoiture.couleur" name="couleur" class="form-control" required>
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Prix voiture</label>
+            <input type="number" [(ngModel)]="newVoiture.prixVoiture" name="prixVoiture" class="form-control" required min="0">
+            </div>
+            <div class="col-sm-2 col-md-2 col-lg-2">
+                <label>Type de Carburant</label>
+                <select [(ngModel)]="newVoiture.typeCarburant" name="typeCarburant" class="form-control" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Essence">Essence</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electrique">Electrique</option>
+                    <option value="Hybride">Hybride</option>
+                </select>
+            </div>
+            
+            <div class="col-sm-2 col-md-2 col-lg-2">
+                <label>Boite de Vitesse</label>
+                <select [(ngModel)]="newVoiture.boiteVitesse" name="boiteVitesse" class="form-control" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Manuelle">Manuelle</option>
+                    <option value="Automatique">Automatique</option>
+                </select>
+            </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Marque</label>
+                        <select class="form-control form-control-lg" id="idMar" name="idMar" [(ngModel)]="newIdMar" required>
+            @for(mar of Marques; track mar.idMar){
+                <option [ngValue]="mar.idMar"> {{mar.nomMar}} </option>
+                
+                }
+                </select>
+                </div>
+                <div class="col-sm-16 col-md-16 col-lg-16">
+                    <label class="mb-2">Image :</label>
+                    <input type="file" (change)="onImageUpload($event)" name="logo" class="form-control">
+                </div>
+                
+                <div class="col-sm-16 col-md-16 col-lg-16">
+                    <img [src]="imagePath" class="card-img-top img-fluid rounded-start" style="width: 500px; height: 300px" />
+                </div>
+        <div class="mt-2">
+                        <button type="submit" (click)="addVoiture()" class="btn btn-success">Ajouter</button>
+            <div>
+                <h3>{{message}}</h3>
+            </div>
+        </div>
+    </form>
+</div>

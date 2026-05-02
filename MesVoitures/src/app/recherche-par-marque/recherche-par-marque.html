@@ -1,0 +1,53 @@
+<div class="container">
+	<div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+		<label>Marques</label>
+		<select class="form-control form-control-lg" id="idMar" name="idMar" [(ngModel)]="idMarque" (change)="onChange()">
+			<option [ngValue]="0">Toutes les marques</option>
+			@for(mar of marques; track mar.idMar)
+			{
+			<option [ngValue]="mar.idMar"> {{mar.nomMar}} </option>
+			}
+		</select>
+	</div>
+	<div class="card shadow mb-4">
+		<div class="card-body">
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Model</th>
+						<th>Date de Fabrication</th>
+						<th>Couleur</th>
+						<th>Type de Carburant</th>
+						<th>Boite de Vitesse</th>
+						<th>Prix</th>
+						<th>Marque</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (voiture of voitures; track voiture.idVoiture)
+					{
+					<tr>
+						<td>{{ voiture.idVoiture }}</td>
+						<td>{{ voiture.modele}}</td>
+						<td>{{ voiture.dateFabrication | date:'dd/MM/yyyy' }}</td>
+						<td>{{ voiture.couleur }}</td>
+						<td>{{ voiture.typeCarburant }}</td>
+						<td>{{ voiture.boiteVitesse }}</td>
+						<td>{{ voiture.prix ?? voiture.prixVoiture }}</td>
+						@if (voiture.marque || voiture.Marque) {
+						<td>{{ voiture.marque?.nomMar ?? voiture.Marque?.nomMar }}</td>
+						} @else {
+						<td>PAS DE MARQUE</td>
+						}
+						<!--
+						<td><a class="btn btn-danger" (click)="supprimerVoiture(voiture)">Supprimer</a></td>
+						<td><a class="btn btn-success" [routerLink]="['/update-voiture', voiture.idVoiture]">Modifier</a></td>
+						-->
+					</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>

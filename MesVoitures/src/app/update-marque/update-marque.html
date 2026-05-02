@@ -1,0 +1,17 @@
+<form>
+    <div [hidden]="ajout">
+        <label>Id Marque</label>
+        <input type="text"  [readOnly]="!ajout" class="form-control" [(ngModel)]="marque.idMar" name="idMar" class="form-control w-25">
+    </div>
+    <div>
+        <label>Nom Marque</label>
+        <input type="text" class="form-control" [(ngModel)]="marque.nomMar" name="nomMar" class="form-control" placeholder="entrez un nom de marque">
+    </div>
+    <div>
+        <label>Pays d'origine</label>
+        <input type="text" class="form-control" [(ngModel)]="marque.paysOrigine" name="paysOrigine" placeholder="entrez le pays d'origine">
+    </div>
+    <div class="mt-2">
+         <button class="btn btn-success" type="submit" [disabled]="!marque.nomMar || !marque.paysOrigine" class="btn btn-success" (click)="saveMarque()">{{ajout ? 'Ajouter' : 'Modifier'}}</button>
+    </div>
+</form>

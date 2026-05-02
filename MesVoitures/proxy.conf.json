@@ -1,0 +1,12 @@
+{
+  "/voitures/api": {
+    "target": "http://localhost:8091",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/voitures/marques": {
+    "target": "http://localhost:8091",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
